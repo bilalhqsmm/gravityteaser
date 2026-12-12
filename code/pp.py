@@ -610,6 +610,8 @@ def main():
     ap.add_argument("--theme", type=int, default=11)
     ap.add_argument("--palette", default="toxic")
     ap.add_argument("--preset", default="medium")
+    ap.add_argument("--hook", default="WHICH BALL MAKES IT?")
+    ap.add_argument("--rings", type=int, default=6, help="rings for the short cut")
     a = ap.parse_args()
     if a.scan:
         hits = 0
@@ -622,9 +624,9 @@ def main():
                     break
         return
     seeds = [int(x) for x in a.seeds.split(",")]
-    hook = "WHICH BALL MAKES IT?"
+    hook = a.hook
     if a.cut == "short":
-        plan = [(seeds[0], 6, "", True)]
+        plan = [(seeds[0], a.rings, "", True)]
     else:
         plan = [(seeds[0], 4, "ROUND 1/3", False), (seeds[1], 5, "ROUND 2/3", False),
                 (seeds[2], 7, "ROUND 3/3", True)]
