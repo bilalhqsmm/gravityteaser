@@ -49,3 +49,6 @@ python3 pp.py --cut long --seeds 88,63,41 --theme 23 --palette ice --out ../vide
 
 ## Log
 - 001 "Which ball makes it?" posted 12 Dec 2026 7:40 AM PKT: TikTok = long 62s, FB = short 34s.
+- 002 "Which country wins?" (battle.py, seed 2, AUS wins) scheduled 12 Dec 2026 6 PM PKT: TikTok + FB Reel, short 32s.
+- 003 "Which ball gets in?" (pp.py seed 685, 7 rings) scheduled 13 Dec 2026 12 AM PKT: TikTok + FB Reel, short 34s.
+- Note: 002/003 media are on branch claude/project-thread-vqm6y5 (raw URL uses that branch), not main.
