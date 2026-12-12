@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Physics Payoff: "Which ball makes it?" (counter / tries format).
+Gravity Teaser: "Which ball makes it?" (counter / tries format).
 
 A trophy sits in the core. Gravity pulls every ball toward it. Rotating neon
 rings with one gap each stand in the way. Touching a RED part of a ring kills
@@ -34,7 +34,7 @@ YEL = (255, 222, 40)
 WHITE = (255, 255, 255)
 GOLD = (255, 200, 40)
 FONT = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
-HANDLE = "@physicspayoff"
+HANDLE = "@gravityteaser"
 
 
 def wrap(a):
