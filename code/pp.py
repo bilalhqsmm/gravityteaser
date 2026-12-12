@@ -311,6 +311,28 @@ def draw_trophy(surf, scale=1.0, glow=0.0, cx=CX, cy=CY):
     pygame.draw.circle(surf, WHITE, (cx + 16 * s, cy - 26 * s), max(2, int(4 * s)))
 
 
+GOAL = "trophy"
+
+
+def draw_star(surf, scale=1.0, glow=0.0, cx=CX, cy=CY):
+    s = scale
+    col = cb.lerp_col(GOLD, WHITE, 0.2 + glow * 0.5)
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        r = (40 if i % 2 == 0 else 17) * s
+        pts.append((cx + r * math.cos(a), cy + 4 * s + r * math.sin(a)))
+    pygame.draw.polygon(surf, col, pts)
+    pygame.draw.circle(surf, WHITE, (cx - 8 * s, cy - 4 * s), max(2, int(4 * s)))
+
+
+def draw_goal(surf, scale=1.0, glow=0.0, cx=CX, cy=CY):
+    if GOAL == "star":
+        draw_star(surf, scale, glow, cx, cy)
+    else:
+        draw_trophy(surf, scale, glow, cx, cy)
+
+
 def text(surf, font, s, size, col, center, alpha=255):
     return cb.text(surf, font, s, size, col, center, alpha=alpha)
 
@@ -502,7 +524,7 @@ class Show:
         else:
             pygame.draw.circle(surf, (40, 30, 0), (CX, CY), r.core_r, 0)
             pygame.draw.circle(surf, (120, 90, 10), (CX, CY), r.core_r, 3)
-        draw_trophy(surf, sc * 1.25, glow)
+        draw_goal(surf, sc * 1.25, glow)
         # live ball
         if r.ball is not None:
             col = ball_col(self.theme, r.ball_no)
@@ -612,6 +634,8 @@ def main():
     ap.add_argument("--preset", default="medium")
     ap.add_argument("--hook", default="WHICH BALL MAKES IT?")
     ap.add_argument("--rings", type=int, default=6, help="rings for the short cut")
+    ap.add_argument("--goal", default="trophy", choices=["trophy", "star"])
+    ap.add_argument("--long-rings", default="4,5,7")
     a = ap.parse_args()
     if a.scan:
         hits = 0
@@ -623,13 +647,16 @@ def main():
                 if hits >= 12:
                     break
         return
+    global GOAL
+    GOAL = a.goal
     seeds = [int(x) for x in a.seeds.split(",")]
     hook = a.hook
     if a.cut == "short":
         plan = [(seeds[0], a.rings, "", True)]
     else:
-        plan = [(seeds[0], 4, "ROUND 1/3", False), (seeds[1], 5, "ROUND 2/3", False),
-                (seeds[2], 7, "ROUND 3/3", True)]
+        lr = [int(x) for x in a.long_rings.split(",")]
+        plan = [(seeds[0], lr[0], "ROUND 1/3", False), (seeds[1], lr[1], "ROUND 2/3", False),
+                (seeds[2], lr[2], "ROUND 3/3", True)]
     show = Show(plan, hook, a.theme, a.theme, a.palette)
     dur, balls = render(show, a.out, a.preset)
     print("duration", round(dur, 2), "balls", balls)
