@@ -22,7 +22,8 @@ from box import (W, H, FPS, SUB, DT, YEL, WHITE, GOLD, RED, GREY, Zone, Parts, C
 import cpbase as cb
 import pygame
 
-BOXN = (200, 880, 345, 1640)    # 680 wide (was 1000), same height
+BOX_S1 = (200, 880, 345, 1640)  # 20 Dec samples: 680 wide (box.py was 1000)
+BOXN = (170, 910, 395, 1595)    # user 20 Dec: a little wider, a little shorter (740 x 1200)
 TUNE = {}
 
 
@@ -60,7 +61,9 @@ class Mega(Show):
         T = TUNE
         self.zone2 = Zone(2, T.get("z2", 70), r.uniform(0.45, 0.65), r.random() * 6.28, th.accent)
         self.zone5 = Zone(5, T.get("z5", 40), r.uniform(0.8, 1.0), r.random() * 6.28, (255, 70, 220))
-        self.box = Climb(self, BOXN, 1000, 500, colfn, seed * 7 + 3, br=13, zones=[self.zone2],
+        n = self.n = int(T.get("n", 1000))
+        self.hook = (f"CAN 1 BALL SNAP {n:,} STRINGS?", f"1 BALL vs {n:,} STRINGS")[int(T.get("hook", 0))]
+        self.box = Climb(self, BOXN, n, int(T.get("wall", 470)), colfn, seed * 7 + 3, br=13, zones=[self.zone2],
                          steel=T.get("steel", (30, 45, 70)), gain=T.get("gain", 1.025), add=T.get("add", 10),
                          damp=T.get("damp", 0.3), maxb=55)
         self.r2, self.r3 = T.get("r2", 20.0), T.get("r3", 40.0)
@@ -92,7 +95,7 @@ class Mega(Show):
             self.popup("3 STEEL STRINGS LEFT!", (220, 230, 255), 1.6, 72)
             self.log.append(("steel", round(self.t, 2)))
         if b.done() and self.win_t is None:
-            self.win("ALL 1,000 SNAPPED!")
+            self.win(f"ALL {self.n:,} SNAPPED!")
             self.zone2.on = self.zone5.on = False
             self.mega = None
 
@@ -168,7 +171,9 @@ class Timer(Show):
         self.zone3 = Zone(3, T.get("z3", 55), r.uniform(0.8, 1.0), r.random() * 6.28, (80, 200, 255))
         self.zone10 = Zone(10, T.get("z10", 60), r.uniform(1.1, 1.3), r.random() * 6.28, (60, 255, 140))
         # 400 strings spread over a tall 620 px wall, so each one is a visible rubber band
-        self.box = Climb(self, BOXN, 400, 620, colfn, seed * 11 + 2, br=13, zones=[self.zone2],
+        n = int(T.get("n", 400))
+        self.hook = (f"{n} STRINGS IN 60 SECONDS?", "CAN 1 BALL BEAT THE CLOCK?")[int(T.get("hook", 0))]
+        self.box = Climb(self, BOXN, n, int(T.get("wall", 580)), colfn, seed * 11 + 2, br=13, zones=[self.zone2],
                          gain=T.get("gain", 1.02), add=T.get("add", 8), damp=T.get("damp", 0.35),
                          maxb=int(T.get("maxb", 45)))
         self.stage = 0
@@ -252,6 +257,11 @@ class Core(Show):
         r = self.rng
         T = TUNE
         self.N = int(T.get("n", 360))
+        hk = int(T.get("hook", 0))
+        self.hook, self.win_msg = [("CAN 1 BALL DROP THE CORE?", "THE CORE FELL!"),
+                                   ("WILL THE GOLD STAR FALL?", "THE STAR FELL!"),
+                                   (f"CAN IT CUT ALL {self.N} STRINGS?", f"ALL {self.N} CUT!"),
+                                   (f"1 BALL vs {self.N} STRINGS", "THE CORE FELL!")][hk]
         gap = math.radians(T.get("gap", 34))
         down = math.pi / 2
         # spokes sorted by angle, spanning the circle except a small gap at the bottom
@@ -468,7 +478,7 @@ class Core(Show):
             x, y = c[0], c[1] + self.RC * 0.6
             for col in ((255, 210, 60), (255, 255, 200), (255, 150, 30)):
                 self.parts.burst(x, y, col, 70, self.rng, (250, 1100), 500)
-            self.win("THE CORE FELL!")
+            self.win(self.win_msg)
             self.core_gone = True
         B = self.balls
         B[:, 3] += self.g * dt
