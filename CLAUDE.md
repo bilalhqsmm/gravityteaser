@@ -49,3 +49,4 @@ python3 pp.py --cut long --seeds 88,63,41 --theme 23 --palette ice --out ../vide
 
 ## Log
 - 001 "Which ball makes it?" posted 12 Dec 2026 7:40 AM PKT: TikTok = long 62s, FB = short 34s.
+- Week 2 (20-27 Dec): code/box2.py (box 740x1200: mega + timer; circle "core"). 21 videos in videos/w2/, scheduled every slot 20 Dec 6 PM -> 27 Dec 6 AM PKT. SEO rules + series names: docs/seo-plan.md.
